@@ -1,0 +1,59 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-brand: #d71920;
+  --color-brand-dark: #9e1016;
+  --color-brand-light: #ff5a5f;
+  --color-ink: #141a26;
+  --color-paper: #f6f3ee;
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+
+  --animate-marquee: marquee 40s linear infinite;
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Never allow sideways page scroll on phones. `clip` (not `hidden`) keeps position: sticky working. */
+html,
+body {
+  overflow-x: clip;
+}
+
+body {
+  @apply bg-white font-sans text-ink antialiased;
+}
+
+@utility container-x {
+  @apply mx-auto w-full max-w-7xl px-5 md:px-8;
+}
+
+@utility eyebrow {
+  @apply mb-3 text-sm font-semibold uppercase tracking-[0.25em] text-brand;
+}
+
+@utility section-title {
+  @apply text-3xl font-extrabold leading-tight text-ink md:text-5xl;
+}
+
+@utility btn-primary {
+  @apply inline-flex items-center gap-2 rounded-full bg-brand px-6 py-3 text-sm font-semibold text-white transition hover:bg-brand-dark;
+}
+
+@utility btn-outline {
+  @apply inline-flex items-center gap-2 rounded-full border border-white/60 px-6 py-3 text-sm font-semibold text-white transition hover:bg-white hover:text-ink;
+}
+
+@utility input {
+  @apply w-full rounded-lg border border-ink/15 px-4 py-3 text-base outline-none sm:text-sm transition focus:border-brand focus:ring-2 focus:ring-brand/20;
+}

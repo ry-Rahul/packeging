@@ -43,10 +43,29 @@ export const nav = [
   { label: "Contact", href: "/contact" },
 ] as const;
 
+// width/height fit a 200x100 box, the size on screens above 1680px. Smaller screens show 40% of it (80x40).
 export const clients = [
-  "Northwind", "Lumen Foods", "Aster Labs", "Bluepeak", "Crestline", "Driftwood",
-  "Evergreen", "Fable & Co", "Granite", "Harbor", "Ironleaf", "Juniper",
-  "Kestrel", "Lattice", "Monarch", "Nimbus", "Orchid", "Pinnacle",
+  { name: "SS", src: "/clients/ss.png", width: 75, height: 100 },
+  { name: "Fibre Foils", src: "/clients/fibre-foils.png", width: 200, height: 52 },
+  { name: "Apple Printpack Pvt Ltd", src: "/clients/apple-printpack.png", width: 200, height: 31 },
+  { name: "Olive Ecopak Private Limited", src: "/clients/olive-ecopak.png", width: 200, height: 36 },
+  { name: "MJ Global", src: "/clients/mj-global.png", width: 200, height: 61 },
+  { name: "Sain Packaging", src: "/clients/sain-packaging.png", width: 200, height: 52 },
+  { name: "Dhingra Graphics & Packaging", src: "/clients/dhingra.png", width: 200, height: 33 },
+  { name: "Max Creative Point", src: "/clients/max-creative-point.png", width: 200, height: 62 },
+  { name: "S.K. Offset Limited", src: "/clients/sk-offset.png", width: 200, height: 44 },
+  { name: "Client logo", src: "/clients/client-30.png", width: 200, height: 66 },
+  { name: "Sterling", src: "/clients/sterling.png", width: 200, height: 33 },
+  { name: "SJP", src: "/clients/sjp.png", width: 110, height: 100 },
+  { name: "Vividh Packaging Industries", src: "/clients/vividh.png", width: 200, height: 88 },
+  { name: "Meghdoot Corrugators & Packers Pvt. Ltd.", src: "/clients/meghdoot.png", width: 200, height: 44 },
+  { name: "Avyaan", src: "/clients/avyaan.png", width: 200, height: 57 },
+  { name: "Creatives", src: "/clients/creatives.png", width: 200, height: 33 },
+  { name: "Mahalaxmi", src: "/clients/mahalaxmi.png", width: 100, height: 100 },
+  { name: "Canpac", src: "/clients/canpac.png", width: 200, height: 22 },
+  { name: "Heraeus", src: "/clients/heraeus.png", width: 200, height: 33 },
+  { name: "Packraft", src: "/clients/packraft.png", width: 200, height: 28 },
+  { name: "Yuto", src: "/clients/yuto.png", width: 200, height: 23 },
 ];
 
 export const stats = [

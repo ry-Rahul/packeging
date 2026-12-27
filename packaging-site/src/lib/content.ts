@@ -14,16 +14,62 @@ export const contact = {
   locations: ["Greater Noida", "Delhi", "Noida", "Faridabad", "YEIDA"],
 };
 
+// `blurb` is the short line on the homepage cards; `text` is the full description on the market's own page.
 export const markets = [
-  { slug: "food-beverages", title: "Food & Beverages", blurb: "Fresh, safe and shelf-ready from factory to fork.", hue: "from-amber-500 to-orange-700" },
-  { slug: "foodservice", title: "Foodservice", blurb: "Holds heat, shape and hygiene from kitchen to doorstep.", hue: "from-red-500 to-rose-800" },
-  { slug: "quick-commerce", title: "Quick Commerce", blurb: "Light, tamper-evident packs built for fast delivery.", hue: "from-lime-500 to-emerald-700" },
-  { slug: "personal-care", title: "Personal Care", blurb: "Protects what's inside and looks premium on shelf.", hue: "from-pink-400 to-fuchsia-700" },
-  { slug: "fashion-apparel", title: "Fashion & Apparel", blurb: "Durable, eco-friendly boxes that feel like the brand.", hue: "from-stone-400 to-stone-700" },
-  { slug: "healthcare", title: "Healthcare", blurb: "Safety, hygiene and compliance in every carton.", hue: "from-sky-400 to-blue-700" },
-  { slug: "electricals", title: "Electricals", blurb: "Shields products from impact, moisture and dust.", hue: "from-slate-500 to-slate-800" },
-  { slug: "industrial-agro", title: "Industrial & Agro", blurb: "Corrugated cartons that keep supply chains moving.", hue: "from-yellow-600 to-amber-900" },
-  { slug: "homeware", title: "Homeware", blurb: "Impact-resistant cartons and retail-ready boxes.", hue: "from-teal-400 to-cyan-800" },
+  {
+    slug: "automatic-plants",
+    title: "Automatic Plants (3/5/7 Ply)",
+    product: "Autobond Adhesive",
+    image: "/profile/automatic-corrugation.jpg",
+    blurb: "Easy to make, single bag adhesive for higher running speed, higher green bond and quick drying on low viscosity.",
+    text: "For automatic plants we provide easy to make single bag packaging adhesive. This adhesive helps in increasing plant's running speed while ensuring higher green bond and quick drying on low viscosity. For automatic plants, corrugation and pasting processes are on the same line, therefore glue plays a vital role in ensuring proper adhesion in both corrugation and pasting. Modified adhesive system over raw starch ensures stable and consistent viscosity for high quality homogenous production.",
+    hue: "from-slate-500 to-slate-800",
+  },
+  {
+    slug: "corrugation-solutions",
+    title: "Corrugation Solutions",
+    product: "Corrugation Gum Powder",
+    image: "/profile/semi-automatic-corrugation.jpg",
+    blurb: "Immediate drying, even in monsoons and cold winters, with superior bonding for semi-automatic corrugation.",
+    text: "For semi-automatic corrugation, our adhesive provides immediate drying (in monsoons and cold winters) with superior bonding. No need for sun drying, heating chambers or dehumidifiers to slow down your plant's production speed. With our adhesive, the box making process can be continued within 15-20 mins from corrugation machine. Our adhesive helps in increasing C.S. and B.S. for your boards.",
+    hue: "from-sky-400 to-blue-700",
+  },
+  {
+    slug: "pasting-solutions",
+    title: "Pasting Solutions",
+    product: "Pasting Gum Powder",
+    image: "/profile/flute-lamination.jpg",
+    blurb: "100% gelatinized starch premix for auto flute laminators. More rigid, strong and economical than PVA glue.",
+    text: "Our modified starch adhesive powder for auto flute laminators is a 100% gelatinized/cooked starch premix which ensures superior bonding, resulting in complete board's fiber tear at the end of conveyor belt. This adhesive powder is much more rigid, strong and economical to use in comparison to PVA glue. With water soluble ratios of 1:3 to 1:4, it provides excellent bonding and solid contents for superior board strength.",
+    hue: "from-red-500 to-rose-800",
+  },
+  {
+    slug: "kappa-rigid-board",
+    title: "Kappa Board / Rigid Board",
+    product: "RBX Starch Powder",
+    image: "/profile/kappa-board.jpg",
+    blurb: "Strong, uniform bonding for rigid boxes, book covers, premium packaging and laminated boards.",
+    text: "Our Kappa Board Adhesive is specially formulated for strong, uniform bonding in the manufacturing of rigid boxes, book covers, premium packaging and laminated boards. It offers excellent adhesion, smooth application and reliable performance, ensuring consistent results across applications. Its exceptional powder whiteness reflects a clean, refined formulation, helping maintain product aesthetics and supporting high-quality finished boards.",
+    hue: "from-stone-400 to-stone-700",
+  },
+  {
+    slug: "paper-core",
+    title: "Paper Core",
+    product: "CBX Starch Powder",
+    image: "/profile/paper-tubes.jpg",
+    blurb: "Dextrin based adhesive with high tackiness and quick drying for higher compression strength.",
+    text: "Our dextrin based adhesive for paper tube/core has high tackiness and quick drying properties. This adhesive powder helps in achieving higher compression strength, simultaneously increasing weight. Water soluble ratios of 1:1 to 1:3, resulting in higher solid content from 25-50%, are recommended for robust strength withstanding capacity.",
+    hue: "from-yellow-600 to-amber-900",
+  },
+  {
+    slug: "angle-board",
+    title: "Angle Board",
+    product: "CBX Starch Powder",
+    image: "/profile/modified-starches.jpg",
+    blurb: "Dextrin based adhesive with high tackiness and quick drying for higher compression strength.",
+    text: "Our dextrin based adhesive for angle board has high tackiness and quick drying properties. This adhesive powder helps in achieving higher compression strength, simultaneously increasing weight. Water soluble ratios of 1:1 to 1:3, resulting in higher solid content from 25-50%, are recommended for robust strength withstanding capacity.",
+    hue: "from-amber-500 to-orange-700",
+  },
 ];
 
 export const nav = [

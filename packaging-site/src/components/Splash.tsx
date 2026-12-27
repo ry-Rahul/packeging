@@ -8,83 +8,33 @@ const LEFT_LETTERS = "M26.968 224.276L40.610 231.034C44.103 232.765 46.756 233.1
 const RIGHT_LETTERS = "M301.364 312.195L316.119 303.998L313.586 297.974L298.830 306.170L295.486 298.218L311.425 289.364L308.892 283.340L286.611 295.717L301.385 330.850L324.427 318.051L321.894 312.026L305.194 321.303ZM337.338 288.666L340.101 266.322L332.278 270.541L331.197 285.143L320.499 276.893L312.497 281.209L329.933 292.951L327.152 315.890L334.975 311.671L336.013 296.332L347.518 304.906L355.521 300.590ZM359.667 283.099L367.364 278.678C372.880 275.511 374.523 268.979 371.569 261.970C368.655 255.056 363.642 253.229 357.385 256.823L344.131 264.434L358.682 298.958L364.856 295.412ZM357.171 277.179L352.800 266.808L358.563 263.499C361.856 261.607 364.078 262.390 365.555 265.895C367.052 269.447 366.227 271.979 362.934 273.870ZM387.370 265.296L401.925 257.346L399.432 251.302L384.877 259.252L381.587 251.273L397.309 242.686L394.817 236.642L372.838 248.646L387.377 283.896L410.106 271.481L407.613 265.437L391.140 274.435ZM433.906 257.851L422.082 248.280L415.462 252.077L421.029 265.237L415.384 268.474L400.723 233.817L414.194 226.091C417.408 224.247 420.265 223.713 422.766 224.490C425.266 225.267 427.220 227.320 428.628 230.648C429.655 233.075 430.005 235.478 429.679 237.855C429.354 240.232 428.397 242.223 426.808 243.827L440.258 254.207ZM423.070 234.203C421.662 230.874 419.300 230.161 415.983 232.063L408.751 236.212L413.079 246.444L420.465 242.208C422.047 241.301 423.051 240.154 423.479 238.767C423.907 237.381 423.771 235.859 423.070 234.203ZM447.214 216.199L456.177 211.330L453.725 205.331L429.150 218.683L431.603 224.681L440.902 219.629L452.752 248.615L459.064 245.185ZM483.615 201.368C480.811 194.059 475.267 192.178 467.934 196.092C460.960 199.814 458.436 205.943 461.035 212.836C463.103 218.322 466.382 219.779 472.792 217.991L477.223 216.792C481.556 215.587 483.543 216.159 484.623 219.024C485.740 221.985 484.185 224.972 480.559 226.907C476.494 229.077 473.435 228.202 471.808 224.522L465.990 227.627C469.204 235.009 475.024 236.859 482.437 232.903C489.929 228.904 492.760 222.320 490.033 215.087C487.928 209.504 484.518 207.825 478.662 209.435L473.716 210.792C469.067 212.048 467.448 211.688 466.477 209.115C465.471 206.445 466.743 203.725 469.851 202.066C473.637 200.046 476.482 200.860 478.036 204.346Z";
 const OUTLINE = "M255.134 20.600L501.454 131.899L504.902 142.684L504.798 247.386L265.772 384.750L7.600 243.639L7.579 141.305L12.357 131.274Z";
 
-const svg = { viewBox: "6 20 500 366", fillRule: "evenodd", className: "splash-layer" } as const;
+const svg = { viewBox: "6 20 500 366", fillRule: "evenodd" } as const;
 
-// Stacked copies of the outline that give the glass its thickness (from back to front, in em).
+// Stacked copies of the outline that give the logo its thickness while it flips (from back to front, in em).
 const DEPTH = Array.from({ length: 19 }, (_, i) => (i * 3 - 28) / 100);
 
 /**
- * Intro shown on each full page load. The logo opens in the centre, the tagline slides in from the right
- * across the middle of it, then the logo turns to thick glass and flips once while the tagline disappears into it,
- * and the page opens. CSS only: timings are in globals.css (`.splash`).
+ * Intro shown on each full page load. The logo opens in the centre, the tagline comes in from the right and pushes it
+ * to the left, then the logo pops out, flips once on its way back to the centre while the tagline disappears behind it,
+ * grows a little, and the page opens. The logo keeps its brand colour throughout.
+ * CSS only: timings are in globals.css (`.splash`).
  */
 export default function Splash() {
   return (
     <div aria-hidden="true" className="splash">
-      <div className="splash-tagline">{brand.tagline}</div>
+      <div className="splash-tagline">
+        <span>{brand.tagline}</span>
+      </div>
       <div className="splash-logo">
         <div className="splash-spin">
-          {/* 1. White logo */}
-          <svg {...svg} fill="#fff">
-            <defs>
-              <path id="splash-mark" d={TOP + TOP_LETTERS + FACES + LEFT_LETTERS + RIGHT_LETTERS} />
-              <clipPath id="splash-clip" clipPathUnits="objectBoundingBox">
-                <path
-                  clipRule="evenodd"
-                  transform="scale(0.002 0.00273224) translate(-6 -20)"
-                  d={TOP + TOP_LETTERS + FACES + LEFT_LETTERS + RIGHT_LETTERS}
-                />
-              </clipPath>
-              <linearGradient id="splash-metal" gradientUnits="userSpaceOnUse" x1="0" y1="20" x2="120" y2="386">
-                <stop offset="0" stopColor="#dfe5e8" />
-                <stop offset="0.25" stopColor="#5d676b" />
-                <stop offset="0.45" stopColor="#f4f7f8" />
-                <stop offset="0.6" stopColor="#4b5458" />
-                <stop offset="0.8" stopColor="#aab4b8" />
-                <stop offset="1" stopColor="#3a4246" />
-              </linearGradient>
-              <linearGradient id="splash-rim" gradientUnits="userSpaceOnUse" x1="60" y1="20" x2="420" y2="386">
-                <stop offset="0" stopColor="#fff" />
-                <stop offset="0.5" stopColor="#fff" stopOpacity="0.35" />
-                <stop offset="1" stopColor="#fff" stopOpacity="0.85" />
-              </linearGradient>
-              {/* Bends what is behind the glass and splits it into colours */}
-              <filter id="splash-refract" x="0" y="0" width="100%" height="100%" colorInterpolationFilters="sRGB">
-                <feTurbulence type="fractalNoise" baseFrequency="0.012" numOctaves="1" seed="4" result="noise" />
-                <feDisplacementMap in="SourceGraphic" in2="noise" scale="34" xChannelSelector="R" yChannelSelector="G" result="bent" />
-                <feColorMatrix in="bent" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="red" />
-                <feOffset in="red" dx="-6" result="redShift" />
-                <feColorMatrix in="bent" values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0" result="green" />
-                <feColorMatrix in="bent" values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0" result="blue" />
-                <feOffset in="blue" dx="6" result="blueShift" />
-                <feBlend in="redShift" in2="green" mode="screen" result="redGreen" />
-                <feBlend in="redGreen" in2="blueShift" mode="screen" />
-              </filter>
-            </defs>
-            <use href="#splash-mark" className="splash-solid" />
-          </svg>
-          {/* 2. Thick glass version: metallic sides, refracting face, bright rim */}
           {DEPTH.map((z) => (
-            <svg
-              key={z}
-              {...svg}
-              className="splash-layer splash-side"
-              style={{ transform: `translateZ(${z}em)` }}
-              fill="none"
-              stroke="url(#splash-metal)"
-              strokeWidth="6"
-            >
-              <path d={TOP + FACES} />
+            <svg key={z} {...svg} className="splash-layer fill-brand-dark" style={{ transform: `translateZ(${z}em)` }}>
+              <path d={OUTLINE} />
             </svg>
           ))}
-          <div className="splash-layer splash-glass" />
-          <svg {...svg} className="splash-layer splash-edge" fill="none" stroke="url(#splash-rim)" strokeWidth="2.5">
-            <use href="#splash-mark" />
-          </svg>
-          {/* 3. Final brand-colour logo */}
-          <svg {...svg} className="splash-layer splash-final">
+          <svg {...svg} className="splash-layer splash-face">
             <path d={OUTLINE} fill="#fff" />
-            <use href="#splash-mark" className="fill-brand" />
+            <path d={TOP + TOP_LETTERS + FACES + LEFT_LETTERS + RIGHT_LETTERS} className="fill-brand" />
           </svg>
         </div>
       </div>

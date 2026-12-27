@@ -4,7 +4,8 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import CompanyProfile from "@/components/CompanyProfile";
 import ContactDetails from "@/components/ContactDetails";
-import { footerLinks } from "@/lib/content";
+import MarketDetails from "@/components/MarketDetails";
+import { footerLinks, markets } from "@/lib/content";
 
 // Placeholder for every inner page linked from the nav/footer.
 // Replace with real routes (e.g. src/app/careers/page.tsx) as you build them.
@@ -43,6 +44,8 @@ async function PageBody({ params }: { params: Params }) {
   const page = await getPage(params);
   if (page.href === "/who-we-are") return <CompanyProfile />;
   if (page.href === "/contact") return <ContactDetails />;
+  const market = markets.find((m) => page.href === `/markets/${m.slug}`);
+  if (market) return <MarketDetails market={market} />;
   return (
     <section className="container-x py-16 text-ink/60 md:py-24">
       <p>Content for “{page.label}” goes here.</p>

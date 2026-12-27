@@ -4,7 +4,7 @@ import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { features, stats } from "@/lib/content";
 
-function Counter({ value, decimals = 0 }: { value: number; decimals?: number }) {
+function Counter({ value, grouped = false }: { value: number; grouped?: boolean }) {
   const ref = useRef<HTMLSpanElement>(null);
   const [n, setN] = useState(0);
 
@@ -30,7 +30,7 @@ function Counter({ value, decimals = 0 }: { value: number; decimals?: number }) 
     return () => io.disconnect();
   }, [value]);
 
-  return <span ref={ref}>{n.toFixed(decimals)}</span>;
+  return <span ref={ref}>{Math.round(n).toLocaleString("en-US", { useGrouping: grouped })}</span>;
 }
 
 const icons = [
@@ -45,8 +45,8 @@ export default function Stats() {
       <div className="container-x grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
         <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-gradient-to-br from-brand to-ink shadow-xl">
           <Image
-            src="/images/facility.jpg"
-            alt="Inside our packaging manufacturing facility"
+            src="/profile/plant.jpg"
+            alt="Stainless steel machinery at our plant"
             fill
             sizes="(min-width:1024px) 50vw, 100vw"
             className="object-cover"
@@ -58,12 +58,12 @@ export default function Stats() {
 
         <div>
           <p className="eyebrow">At a glance</p>
-          <h2 className="section-title">The Scale Behind The Packaging</h2>
+          <h2 className="section-title">The Scale Behind The Bonding</h2>
           <div className="mt-8 grid grid-cols-2 gap-x-4 gap-y-8 sm:mt-10 sm:gap-x-8 sm:gap-y-10">
             {stats.map((s) => (
               <div key={s.label} className="border-l-4 border-brand pl-3 sm:pl-5">
                 <div className="text-3xl font-extrabold text-ink sm:text-4xl md:text-5xl">
-                  <Counter value={s.value} decimals={s.decimals} />
+                  <Counter value={s.value} grouped={s.grouped} />
                   <span className="ml-1 text-base text-brand sm:text-2xl">{s.suffix}</span>
                 </div>
                 <div className="mt-1 text-xs font-medium uppercase tracking-wide text-ink/60 sm:text-sm">{s.label}</div>

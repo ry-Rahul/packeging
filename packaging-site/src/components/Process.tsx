@@ -42,7 +42,7 @@ export default function Process() {
   return (
     <HorizontalScroll
       className="bg-[#fcf1f2]"
-      header={<h2 className="section-title max-w-2xl tracking-tight">What Happens BEYOND PACKAGING?</h2>}
+      header={<h2 className="section-title max-w-2xl tracking-tight">Our Manufacturing Process</h2>}
     >
       {process.map((p, idx) => (
             <article

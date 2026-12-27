@@ -4,12 +4,11 @@ import Image from "next/image";
 import { useEffect, useState } from "react";
 import { brand } from "@/lib/content";
 
-// Full-bleed slide backgrounds live in /public/hero/<key>.jpg
+// Full-bleed slide backgrounds live in /public/profile/<key>.jpg
 const slides = [
-  { key: "folding-cartons", title: "Folding Cartons", fallback: "#7f1d1d" },
-  { key: "corrugated-boxes", title: "Corrugated Boxes", fallback: "#78350f" },
-  { key: "paper-bags", title: "Paper Bags", fallback: "#134e4a" },
-  { key: "flexible-laminates", title: "Flexible Laminates", fallback: "#3b0764" },
+  { key: "starch-powder", title: "Modified Starches", fallback: "#78350f" },
+  { key: "plant", title: "Our Plant", fallback: "#1f2937" },
+  { key: "automation", title: "Automation", fallback: "#134e4a" },
 ];
 
 export default function Hero() {
@@ -30,25 +29,25 @@ export default function Hero() {
           aria-hidden={idx !== i}
         >
           <Image
-            src={`/hero/${s.key}.jpg`}
+            src={`/profile/${s.key}.jpg`}
             alt={s.title}
             fill
             priority={idx === 0}
             sizes="100vw"
-            className={`object-cover object-right transition-transform duration-[6000ms] ease-out ${
+            className={`object-cover transition-transform duration-[6000ms] ease-out ${s.key === "automation" ? "object-[35%_50%]" : "object-right"} ${
               idx === i ? "scale-105" : "scale-100"
             }`}
           />
         </div>
       ))}
       {/* Darken the left side so the headline stays readable */}
-      <div className="absolute inset-0 bg-black/45 md:bg-transparent md:bg-gradient-to-r md:from-black/80 md:via-black/40 md:to-transparent" />
+      <div className="absolute inset-0 bg-black/65 md:bg-transparent md:bg-gradient-to-r md:from-black/80 md:via-black/55 md:to-transparent" />
       <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-black/50 to-transparent" />
 
       <div className="container-x relative pb-28 pt-28 md:py-32">
         <div className="max-w-2xl">
           <p className="mb-4 text-sm font-semibold uppercase tracking-[0.3em] text-brand-light">
-            Packaging Solutions
+            Bonding Experts
           </p>
           <h1 className="text-[2.6rem] font-extrabold uppercase leading-[1.05] sm:text-6xl md:text-7xl">
             {brand.tagline.split(" ")[0]}
@@ -56,7 +55,7 @@ export default function Hero() {
             <span className="text-brand-light">{brand.tagline.split(" ").slice(1).join(" ")}</span>
           </h1>
           <p className="mt-5 max-w-lg text-base text-white/85 md:mt-6 md:text-lg">
-            End-to-end paper and board packaging, from concept to shelf, for brands across every industry.
+            High-performance modified starch adhesives for corrugated boxes, laminated boards, paper tubes and paper cups.
           </p>
           <div className="mt-8 flex flex-wrap gap-3 md:mt-10 md:gap-4">
             <a href="#enquire" className="btn-primary">Enquire Now</a>

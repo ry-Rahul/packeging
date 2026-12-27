@@ -15,12 +15,12 @@ export default function StoryVideo() {
 
         <div className="relative mx-auto mt-8 md:mt-12 aspect-video max-w-5xl overflow-hidden rounded-xl md:rounded-2xl bg-gradient-to-br from-brand-dark via-ink to-black shadow-2xl">
           {playing ? (
-            <video className="h-full w-full" src="/story.mp4" poster="/images/story-poster.jpg" controls autoPlay />
+            <video className="h-full w-full" src="/story.mp4" poster="/profile/starch-powder.jpg" controls autoPlay />
           ) : (
             <>
             <Image
-              src="/images/story-poster.jpg"
-              alt="Printing press running packaging sheets"
+              src="/profile/starch-powder.jpg"
+              alt="Modified starch powder"
               fill
               sizes="(min-width:1024px) 64rem, 100vw"
               className="object-cover"

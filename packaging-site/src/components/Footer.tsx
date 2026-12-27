@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Logo from "./Logo";
-import { brand, footerLinks } from "@/lib/content";
+import { brand, contact, footerLinks } from "@/lib/content";
 
 const socials = [
   { label: "Facebook", d: "M14 8h3V4h-3a4 4 0 00-4 4v2H8v4h2v8h4v-8h3l1-4h-4V8z" },
@@ -16,9 +16,20 @@ export default function Footer() {
         <div className="col-span-2">
           <Logo light />
           <p className="mt-6 max-w-sm text-sm leading-relaxed">
-            Sustainable paper and board packaging, designed and manufactured for brands that care about
-            what reaches their customers.
+            High-performance, reliable, and application-focused modified starch adhesives for modern
+            packaging industries.
           </p>
+          <address className="mt-4 max-w-sm space-y-1 text-sm not-italic leading-relaxed">
+            <p>{contact.address}</p>
+            {contact.phones.map((p) => (
+              <p key={p}>
+                <a href={`tel:${p.replace(/\s/g, "")}`} className="transition hover:text-brand-light">{p}</a>
+              </p>
+            ))}
+            <p>
+              <a href={`mailto:${contact.email}`} className="transition hover:text-brand-light">{contact.email}</a>
+            </p>
+          </address>
           <div className="mt-6 flex gap-3">
             {socials.map((s) => (
               <a

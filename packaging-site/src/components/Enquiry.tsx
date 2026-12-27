@@ -13,7 +13,7 @@ export default function Enquiry() {
 
   return (
     <section id="enquire" className="relative overflow-hidden bg-brand py-16 text-white md:py-24">
-      <Image src="/images/enquiry.jpg" alt="" fill sizes="100vw" className="object-cover" />
+      <Image src="/profile/connect.jpg" alt="" fill sizes="100vw" className="object-cover" />
       <div className="absolute inset-0 bg-brand/85 mix-blend-multiply" />
       <div className="absolute inset-0 bg-gradient-to-r from-brand/90 via-brand/60 to-brand/30" />
       <div className="absolute -right-32 -top-32 h-96 w-96 rounded-full bg-white/10" />
@@ -23,7 +23,7 @@ export default function Enquiry() {
         <div>
           <h2 className="text-3xl font-extrabold uppercase sm:text-4xl md:text-6xl">{brand.tagline}</h2>
           <p className="mt-6 max-w-md text-white/80">
-            Tell us about your product and we&apos;ll get back with the right packaging solution.
+            Tell us about your production and we&apos;ll get back with the right adhesive solution.
           </p>
         </div>
 

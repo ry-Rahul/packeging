@@ -4,12 +4,15 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import CompanyProfile from "@/components/CompanyProfile";
 import ContactDetails from "@/components/ContactDetails";
-import MarketDetails from "@/components/MarketDetails";
-import { footerLinks, markets } from "@/lib/content";
+import ImageDetails from "@/components/ImageDetails";
+import { footerLinks, markets, products } from "@/lib/content";
 
-// Placeholder for every inner page linked from the nav/footer.
+// Every inner page linked from the nav/footer, plus one page per product card. Pages without content show a placeholder.
 // Replace with real routes (e.g. src/app/careers/page.tsx) as you build them.
-const pages = Object.values(footerLinks).flat();
+const pages = [
+  ...Object.values(footerLinks).flat(),
+  ...products.map((p) => ({ label: p.short, href: `/products/${p.slug}` })),
+];
 
 export function generateStaticParams() {
   return pages.map((p) => ({ slug: p.href.split("/").filter(Boolean) }));
@@ -45,7 +48,9 @@ async function PageBody({ params }: { params: Params }) {
   if (page.href === "/who-we-are") return <CompanyProfile />;
   if (page.href === "/contact") return <ContactDetails />;
   const market = markets.find((m) => page.href === `/markets/${m.slug}`);
-  if (market) return <MarketDetails market={market} />;
+  if (market) return <ImageDetails image={market.image} alt={market.title} heading={market.product} text={market.text} />;
+  const product = products.find((p) => page.href === `/products/${p.slug}`);
+  if (product) return <ImageDetails image={product.image} alt={product.title} heading={product.title} text={product.text} />;
   return (
     <section className="container-x py-16 text-ink/60 md:py-24">
       <p>Content for “{page.label}” goes here.</p>

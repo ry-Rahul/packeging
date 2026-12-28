@@ -146,40 +146,47 @@ export const process = [
   { no: "05", title: "Packaging & Distribution", text: "Packed in branded 25 kg and 40 kg bags and dispatched with a C.O.A. report." },
 ];
 
+// Each product card opens its own page at /products/<slug>.
 export const products = [
   {
     title: "Automatic Corrugated 3/5/7 Ply Plant Adhesive",
     short: "Automatic Corrugation",
+    slug: "automatic-corrugation",
     image: "/profile/automatic-corrugation.jpg",
     text: "Easy-to-make, single-bag adhesive for automatic plants. It helps increase the plant's running speed while ensuring higher green bond and quick drying at low viscosity. Corrugation and pasting run on the same line, so glue plays a vital role in both. Our modified adhesive system gives more stable, consistent viscosity than raw starch, for high-quality homogenous production.",
   },
   {
     title: "Semi-Automatic / Manual Corrugated Box Plant Adhesive",
     short: "Semi-Automatic Corrugation",
+    slug: "semi-automatic-corrugation",
     image: "/profile/semi-automatic-corrugation.jpg",
     text: "Immediate drying, even in monsoons and cold winters, with superior bonding. No need for sun drying, heating chambers or dehumidifiers to slow down production: box making can continue within 15-20 minutes of the corrugation machine. Helps increase the C.S. and B.S. of your boards.",
   },
   {
     title: "Flute Laminator Machine & Manual Pasting Adhesive",
     short: "Flute Lamination & Pasting",
+    slug: "flute-lamination-pasting",
     image: "/profile/flute-lamination.jpg",
     text: "A 100% gelatinized/cooked starch premix for auto flute laminators, giving complete fibre tear at the end of the conveyor belt. More rigid, strong and economical to use than PVA glue. Water soluble ratios of 1:3 to 1:4 provide excellent bonding and solid content for superior board strength.",
   },
   {
     title: "Paper Tube / Cone / Core / Angle Board Adhesive",
     short: "Paper Tube, Core & Angle Board",
+    slug: "paper-tube-core-angle-board",
     image: "/profile/paper-tubes.jpg",
     text: "Dextrin-based adhesive with high tackiness and quick drying properties. Helps achieve higher compression strength while increasing weight. Recommended water soluble ratios of 1:1 to 1:3 give a higher solid content of 25-50% for robust strength.",
   },
   {
     title: "Kappa Board / Rigid Board / Grey Board Adhesive",
     short: "Kappa, Rigid & Grey Board",
+    slug: "kappa-rigid-grey-board",
     image: "/profile/kappa-board.jpg",
     text: "Specially formulated for strong, uniform bonding in rigid boxes, book covers, premium packaging and laminated boards. Offers excellent adhesion, smooth application and reliable performance. Its exceptional powder whiteness helps maintain product aesthetics and supports high-quality finished boards.",
   },
   {
     title: "Paper Cup Adhesive for Ripple Wall / Double Wall / Insulated",
     short: "Paper Cups",
+    slug: "paper-cups",
     image: "/profile/paper-cups.jpg",
     text: "Engineered for superior bonding strength, consistent performance and excellent machine runnability in modern ripple cup manufacturing. Trusted by leading industry players for its dependable quality, uniform application and reliable bonding results.",
   },

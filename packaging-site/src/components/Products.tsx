@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { customization, productBenefits, products } from "@/lib/content";
 
 export default function Products() {
@@ -10,21 +11,25 @@ export default function Products() {
 
         <div className="mt-8 grid gap-4 md:mt-12 md:grid-cols-2 md:gap-6 lg:grid-cols-3">
           {products.map((p) => (
-            <article key={p.title} className="overflow-hidden rounded-xl bg-white shadow-sm ring-1 ring-black/5">
-              <div className="relative aspect-[3/2]">
+            <Link
+              key={p.slug}
+              href={`/products/${p.slug}`}
+              className="group block overflow-hidden rounded-xl bg-white shadow-sm ring-1 ring-black/5 transition hover:shadow-lg"
+            >
+              <div className="relative aspect-[3/2] overflow-hidden">
                 <Image
                   src={p.image}
                   alt={p.title}
                   fill
                   sizes="(min-width:1024px) 400px, (min-width:768px) 50vw, 100vw"
-                  className="object-cover"
+                  className="object-cover transition duration-700 group-hover:scale-105"
                 />
               </div>
               <div className="p-6">
-                <h3 className="text-lg font-bold text-ink">{p.title}</h3>
+                <h3 className="text-lg font-bold text-ink transition group-hover:text-brand">{p.title}</h3>
                 <p className="mt-3 text-sm leading-relaxed text-ink/70">{p.text}</p>
               </div>
-            </article>
+            </Link>
           ))}
         </div>
 

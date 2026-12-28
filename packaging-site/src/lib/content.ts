@@ -5,6 +5,17 @@ export const brand = {
   tagline: "Engineering Better Bonding",
 };
 
+// Homepage film on Cloudinary. The parts before the version number make it smaller: best format and quality for the
+// visitor's browser, no sound track (it plays muted), and a smaller picture on phones.
+const film = "v1798438499/WhatsApp_Video_2026-12-27_at_23.11.49";
+const cloudinary = "https://res.cloudinary.com/xy9mbaf8/video/upload";
+
+export const heroVideo = {
+  desktop: `${cloudinary}/f_auto:video,q_auto,ac_none/${film}.mp4`,
+  mobile: `${cloudinary}/c_limit,w_854,f_auto:video,q_auto,ac_none/${film}.mp4`,
+  poster: `${cloudinary}/so_3.8,q_auto/${film}.jpg`,
+};
+
 export const contact = {
   person: "Raj Kumar Aggarwal",
   phones: ["+91 9910163052", "+91 9350047674"],

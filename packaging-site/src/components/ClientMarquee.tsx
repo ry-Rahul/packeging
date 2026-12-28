@@ -3,8 +3,8 @@ import { clients } from "@/lib/content";
 
 export default function ClientMarquee() {
   return (
-    <section id="clients" className="border-b bg-white py-10 md:py-14">
-      <p className="mb-8 text-center text-sm font-semibold uppercase tracking-[0.25em] text-ink/50">
+    <section id="clients" className="border-b bg-white py-10 md:pb-8 md:pt-5">
+      <p className="mb-8 text-center md:mb-4 text-sm font-semibold uppercase tracking-[0.25em] text-ink/50">
         Trusted by leading brands
       </p>
       <div className="relative overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]">

@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import Logo from "./Logo";
 import { nav } from "@/lib/content";
@@ -17,7 +18,8 @@ export default function Header() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const solid = scrolled || mobileOpen;
+  // White from the start on the homepage, where the film begins below the header.
+  const solid = usePathname() === "/" || scrolled || mobileOpen;
 
   return (
     <header

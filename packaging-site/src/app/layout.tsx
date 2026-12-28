@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Plus_Jakarta_Sans } from "next/font/google";
+import { Suspense } from "react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import Splash from "@/components/Splash";
@@ -21,7 +22,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="en" className={jakarta.variable}>
       <body className="flex min-h-screen flex-col">
         <Splash />
-        <Header />
+        {/* Header reads the path, which is unknown while prerendering addresses that match no page */}
+        <Suspense fallback={null}>
+          <Header />
+        </Suspense>
         <main className="flex-1">{children}</main>
         <Footer />
       </body>
